@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Candidate Submission Portal</title>
+</head>
+<body>
+  <h2>Submit Your Assignment</h2>
+  <form id="submissionPortal">
+    <div>
+      <label for="fullName">Name:</label>
+      <input type="text" id="fullName" name="fullName" required />
+    </div>
+    <br />
+    <div>
+      <label for="userEmail">Email Address:</label>
+      <input type="email" id="userEmail" name="userEmail" required />
+    </div>
+    <br />
+    <div>
+      <label for="projectFile">Upload Assignment:</label>
+      <input type="file" id="projectFile" name="projectFile" required />
+    </div>
+    <br />
+    <div>
+      <label for="notes">Additional Notes:</label>
+      <textarea id="notes" name="notes" rows="4" cols="50" placeholder="Optional..."></textarea>
+    </div>
+    <br />
+    <button type="submit">Send Submission</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('submissionPortal');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const inputs = new FormData(form);
+
+      const dataPreview = {
+        name: inputs.get('fullName'),
+        email: inputs.get('userEmail'),
+        fileName: inputs.get('projectFile')?.name || 'No file selected',
+        message: inputs.get('notes')
+      };
+
+      console.table(dataPreview);
+
+      alert('Submission received. Thank you!');
+    });
+  </script>
+</body>
+</html>
